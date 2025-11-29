@@ -15,9 +15,11 @@ public:
     void Evaluate(AIndividual& individual) override;
     void LogSolution(AIndividual& individual) override;
     void LogAdditionalData() override {};
+    
+    CCVRPTemplate& GetCVRPTemplate() { return m_CVRPTemplate; }
+    size_t GetNearestDepotIdx(size_t cityIdx);
 
 protected:
-    size_t GetNearestDepotIdx(size_t cityIdx);
 
     std::vector<size_t> m_UpperBounds;
     SProblemEncoding m_ProblemEncoding;

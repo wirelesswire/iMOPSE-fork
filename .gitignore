@@ -41,3 +41,8 @@
 #build folder
 /build
 /out
+#build artifacts
+*.tlog
+*.cmake 
+*.bin
+*.recipe

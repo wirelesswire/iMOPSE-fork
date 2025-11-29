@@ -18,8 +18,12 @@
 #include "methods/MO/ANTGA/CANTGAFactory.h"
 #include "methods/MO/BNTGA/CBNTGAFactory.h"
 #include "methods/MO/SPEA2/CSPEA2Factory.h"
+#include "methods/MO/SPEA2/CSPEA2Factory.h"
+#include "method/methods/SO/GPHH/CGPHHFactory.h"
 #include "../../utils/fileReader/CReadUtils.h"
-
+#include "method/methods/SO/GPHH/CGPHHFactory.h"
+#include <iostream> 
+using namespace std;
 // Static members of CMethodFactory, initialized to nullptr. These will hold various components of an optimization method.
 SConfigMap* CMethodFactory::configMap = nullptr;
 AInitialization* CMethodFactory::initialization = nullptr;
@@ -43,7 +47,7 @@ AMethod* CMethodFactory::CreateMethod(
     if (!configMap->TakeValue("MethodName", methodName)) {
         throw std::runtime_error("MethodName not provided in method configuration");
     }
-
+    cout << methodName << endl;
     // Create initialization strategy based on the configuration map.
     initialization = CInitializationFactory::Create(configMap, problem);
 
@@ -59,6 +63,7 @@ AMethod* CMethodFactory::CreateMethod(
     if (strcmp(methodName.c_str(), "PSO") == 0)
         return CPSOFactory::CreatePSO(configMap, problem, initialization);
 
+   
     // Create crossover and mutation strategies based on the configuration map.
     crossover = CCrossoverFactory::Create(configMap, "Crossover", problem);
     if (crossover == nullptr) {
@@ -68,6 +73,9 @@ AMethod* CMethodFactory::CreateMethod(
     if (mutation == nullptr) {
         throw std::runtime_error("Error while reading mutation configuration");
     }
+     if (strcmp(methodName.c_str(), "GPHH") == 0)
+        cout << "GPHH" << endl;
+        return CGPHHFactory::CreateGPHH(configMap, problem);
     
     if (strcmp(methodName.c_str(), "GA") == 0)
         return CGAFactory::CreateGA(configMap, problem, initialization, crossover, mutation);
@@ -81,8 +89,11 @@ AMethod* CMethodFactory::CreateMethod(
         return CANTGAFactory::CreateANTGA(configMap, problem, initialization, crossover, mutation);
     if (strcmp(methodName.c_str(), "BNTGA") == 0)
         return CBNTGAFactory::CreateBNTGA(configMap, problem, initialization, crossover, mutation);
+
     if (strcmp(methodName.c_str(), "SPEA2") == 0)
         return CSPEA2Factory::CreateSPEA2(configMap, problem, initialization, crossover, mutation);
+    if (strcmp(methodName.c_str(), "GPHH") == 0)
+        return CGPHHFactory::CreateGPHH(configMap, problem);
     if (strcmp(methodName.c_str(), "NTGA2_ALNS") == 0) 
     {
         return CNTGA2_ALNSFactory::CreateNTGA2_ALNS(configMap,
@@ -120,5 +131,6 @@ void CMethodFactory::DeleteObjects() {
     CBNTGAFactory::DeleteObjects();
     CSPEA2Factory::DeleteObjects();
     CACOFactory::DeleteObjects();
+    CGPHHFactory::DeleteObjects();
     CNTGA2_ALNSFactory::DeleteObjects();
 }

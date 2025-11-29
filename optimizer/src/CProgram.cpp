@@ -19,7 +19,7 @@ void CProgram::Run(const SProgramParams &programParams)
             programParams.m_ProblemName,
             programParams.m_ProblemInstancePath
     );
-
+    
     // Create a method instance using the factory pattern and the created problem
     AMethod *method = CMethodFactory::CreateMethod(
             programParams.m_MethodConfigPath,

@@ -1,0 +1,546 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{FB1C94F2-C82E-3B4D-B138-2B9356D85FCA}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>imopse</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">imopse.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">imopse</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">imopse.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">imopse</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">imopse.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">imopse</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">imopse.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">imopse</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/user/Desktop/iMOPSE3/optimizer/build/Debug/imopse.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/user/Desktop/iMOPSE3/optimizer/build/Debug/imopse.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/user/Desktop/iMOPSE3/optimizer/build/Release/imopse.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/user/Desktop/iMOPSE3/optimizer/build/Release/imopse.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/user/Desktop/iMOPSE3/optimizer/build/MinSizeRel/imopse.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/user/Desktop/iMOPSE3/optimizer/build/MinSizeRel/imopse.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\user\Desktop\iMOPSE3\optimizer\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>C:/Users/user/Desktop/iMOPSE3/optimizer/build/RelWithDebInfo/imopse.lib</ImportLibrary>
+      <ProgramDataBaseFile>C:/Users/user/Desktop/iMOPSE3/optimizer/build/RelWithDebInfo/imopse.pdb</ProgramDataBaseFile>
+      <SubSystem>Console</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\user\Desktop\iMOPSE3\optimizer\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/user/Desktop/iMOPSE3/optimizer/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+C:\Strawberry\c\bin\cmake.exe -SC:/Users/user/Desktop/iMOPSE3/optimizer -BC:/Users/user/Desktop/iMOPSE3/optimizer/build --check-stamp-file C:/Users/user/Desktop/iMOPSE3/optimizer/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompilerABI.c;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompilerABI.cpp;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCompilerIdDetection.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompileFeatures.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerABI.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeFindBinUtils.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitIncludeInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitLinkInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseLibraryArchitecture.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystem.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCompilerCommon.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ADSP-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMCC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\AppleClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Borland-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Bruce-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompilerInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Cray-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CrayClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Embarcadero-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Fujitsu-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\FujitsuClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GHS-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IAR-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-C-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-CXX-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Intel-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IntelLLVM-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVHPC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVIDIA-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OpenWatcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OrangeC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PGI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PathScale-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SCO-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SDCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TIClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Tasking-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TinyCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Watcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CompilerId\VS-10.vcxproj.in;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\CMakeDetermineLinkerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\FeatureTesting.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Determine-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Initialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\WindowsPaths.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCXXCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeRCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/user/Desktop/iMOPSE3/optimizer/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+C:\Strawberry\c\bin\cmake.exe -SC:/Users/user/Desktop/iMOPSE3/optimizer -BC:/Users/user/Desktop/iMOPSE3/optimizer/build --check-stamp-file C:/Users/user/Desktop/iMOPSE3/optimizer/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompilerABI.c;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompilerABI.cpp;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCompilerIdDetection.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompileFeatures.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerABI.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeFindBinUtils.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitIncludeInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitLinkInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseLibraryArchitecture.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystem.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCompilerCommon.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ADSP-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMCC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\AppleClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Borland-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Bruce-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompilerInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Cray-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CrayClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Embarcadero-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Fujitsu-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\FujitsuClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GHS-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IAR-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-C-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-CXX-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Intel-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IntelLLVM-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVHPC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVIDIA-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OpenWatcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OrangeC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PGI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PathScale-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SCO-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SDCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TIClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Tasking-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TinyCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Watcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CompilerId\VS-10.vcxproj.in;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\CMakeDetermineLinkerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\FeatureTesting.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Determine-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Initialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\WindowsPaths.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCXXCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeRCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/user/Desktop/iMOPSE3/optimizer/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+C:\Strawberry\c\bin\cmake.exe -SC:/Users/user/Desktop/iMOPSE3/optimizer -BC:/Users/user/Desktop/iMOPSE3/optimizer/build --check-stamp-file C:/Users/user/Desktop/iMOPSE3/optimizer/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompilerABI.c;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompilerABI.cpp;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCompilerIdDetection.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompileFeatures.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerABI.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeFindBinUtils.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitIncludeInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitLinkInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseLibraryArchitecture.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystem.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCompilerCommon.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ADSP-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMCC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\AppleClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Borland-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Bruce-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompilerInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Cray-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CrayClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Embarcadero-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Fujitsu-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\FujitsuClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GHS-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IAR-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-C-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-CXX-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Intel-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IntelLLVM-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVHPC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVIDIA-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OpenWatcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OrangeC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PGI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PathScale-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SCO-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SDCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TIClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Tasking-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TinyCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Watcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CompilerId\VS-10.vcxproj.in;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\CMakeDetermineLinkerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\FeatureTesting.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Determine-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Initialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\WindowsPaths.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCXXCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeRCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/user/Desktop/iMOPSE3/optimizer/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+C:\Strawberry\c\bin\cmake.exe -SC:/Users/user/Desktop/iMOPSE3/optimizer -BC:/Users/user/Desktop/iMOPSE3/optimizer/build --check-stamp-file C:/Users/user/Desktop/iMOPSE3/optimizer/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCCompilerABI.c;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXCompilerABI.cpp;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCXXInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCommonLanguageInclude.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeCompilerIdDetection.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompileFeatures.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerABI.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineCompilerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeDetermineSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeFindBinUtils.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeGenericSystem.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeInitializeConfigs.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeLanguageInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitIncludeInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseImplicitLinkInfo.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeParseLibraryArchitecture.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCCompiler.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeRCInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystem.cmake.in;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInformation.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeSystemSpecificInitialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCXXCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestCompilerCommon.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CMakeTestRCCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ADSP-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMCC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\ARMClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\AppleClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Borland-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Bruce-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Clang-DetermineCompilerInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Compaq-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Cray-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\CrayClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Embarcadero-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Fujitsu-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\FujitsuClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GHS-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\GNU-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\HP-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IAR-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-C-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMCPP-CXX-DetermineVersionInternal.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IBMClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Intel-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\IntelLLVM-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\LCC-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVHPC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\NVIDIA-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OpenWatcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\OrangeC-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PGI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\PathScale-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SCO-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SDCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\SunPro-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TI-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TIClang-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Tasking-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\TinyCC-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\VisualAge-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\Watcom-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XL-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\XLClang-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-C-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Compiler\zOS-CXX-DetermineCompiler.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\CompilerId\VS-10.vcxproj.in;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\CMakeDetermineLinkerId.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Internal\FeatureTesting.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Determine-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-Initialize.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-C.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows-MSVC.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\Windows.cmake;C:\Strawberry\c\share\cmake-3.29\Modules\Platform\WindowsPaths.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeCXXCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeRCCompiler.cmake;C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\3.29.2\CMakeSystem.cmake;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\user\Desktop\iMOPSE3\optimizer\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\CProgram.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\CProgram.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\SProgramParams.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\CMethodFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\CMethodFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\configMap\CConfigFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\configMap\CConfigFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\ANTGA\CANTGAFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\ANTGA\CANTGAFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\BNTGA\CBNTGAFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\BNTGA\CBNTGAFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\MOEAD\CMOEADFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\MOEAD\CMOEADFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NSGAII\CNSGAIIFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NSGAII\CNSGAIIFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2\CNTGA2Factory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2\CNTGA2Factory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNSFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNSFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\SPEA2\CSPEA2Factory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\SPEA2\CSPEA2Factory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\ACO\CACOFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\ACO\CACOFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\DE\CDEFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\DE\CDEFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\GA\CGAFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\GA\CGAFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\PSO\CPSOFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\PSO\CPSOFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\SA\CSAFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\SA\CSAFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\TS\CTSFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\TS\CTSFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\crossover\CCrossoverFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\crossover\CCrossoverFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\initialization\CInitializationFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\initialization\CInitializationFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CALNSMutationFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CALNSMutationFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMultiMutationFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMultiMutationFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMutationFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMutationFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\selection\CSelectionFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\selection\CSelectionFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CProblemFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CProblemFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CVRP\CCVRPFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CVRP\CCVRPFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\ECVRPTW\CECVRPTWFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\ECVRPTW\CECVRPTWFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\MSRCPSP\CMSRCPSP_Factory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\MSRCPSP\CMSRCPSP_Factory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TSP\CTSPFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TSP\CTSPFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TTP\CTTPFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TTP\CTTPFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\main.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\AGeneticMethod.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\AMethod.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\SMethodParams.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\configMap\SConfigMap.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\configMap\SConfigMap.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\AIndividual.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\MO\SMOIndividual.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SGenotype.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SO\SParticle.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SO\SSOIndividual.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\AMOGeneticMethod.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\ANTGA\CANTGA.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\ANTGA\CANTGA.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\BNTGA\CBNTGA.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\BNTGA\CBNTGA.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\MOEAD\CMOEAD.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\MOEAD\CMOEAD.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NSGAII\CNSGAII.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NSGAII\CNSGAII.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2\CNTGA2.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2\CNTGA2.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNS.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNS.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\SPEA2\CSPEA2.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\SPEA2\CSPEA2.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\DasDennis\CDasDennis.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\DasDennis\CDasDennis.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\archive\ArchiveUtils.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\archive\ArchiveUtils.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\clustering\CNonDominatedSorting.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\clustering\CNonDominatedSorting.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\CACO.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\TSP-BASED\CACO_TSP.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\TSP-BASED\CACO_TSP.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ASOGeneticMethod.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ASOMethod.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\CAggregatedFitness.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\DEGR\CDE.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\DEGR\CDE.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GA\CGA.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GA\CGA.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHH.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHH.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHFactory.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHFactory.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHIndividual.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHIndividual.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\GPHHUtils.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\AGPHHNode.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\functions\CFunctions.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\terminals\CTerminals.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHCrossover.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHCrossover.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHInitialization.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHInitialization.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHMutation.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHMutation.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\PSO\CPSO.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\PSO\CPSO.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\SA\CSA.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\SA\CSA.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\TS\CTS.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\TS\CTS.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\aggregatedFitness\CAggregatedFitness.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\aggregatedFitness\CAggregatedFitness.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\experiment\CSOExperimentUtils.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\experiment\CSOExperimentUtils.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\AMultiOperator.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\CAtomicOperator.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\SAtomicOperatorData.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CCreditRouletteMultiOperator.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CInvCreditRouletteMultiOperator.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CUniformMultiOperator.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\ACrossover.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CCVRP_OX.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CCVRP_OX.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CTTP_OS_SX.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CTTP_OS_SX.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CUniformCX.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CUniformCX.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\AInitialization.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CECVRPTWInitialization.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CECVRPTWInitialization.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CInitialization.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CInitialization.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\AMutation.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCVRPReverseFlip.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCVRPReverseFlip.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCheapestResourceMutation.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCheapestResourceMutation.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CLeastAssignedResourceMutation.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CLeastAssignedResourceMutation.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CRandomBit.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CRandomBit.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CTTPReverseFlip.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CTTPReverseFlip.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientInsertion.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientInsertion.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientRemoval.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientRemoval.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientInsertion.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientInsertion.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientRemoval.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientRemoval.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\ASelection.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CFitnessTournament.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CFitnessTournament.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CGapSelectionByRandomDim.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CGapSelectionByRandomDim.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CRankedTournament.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CRankedTournament.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\AProblem.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\SProblemEncoding.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRP.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRP.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRPTemplate.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRPTemplate.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTW.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTW.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWSolution.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWSolution.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWTemplate.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWTemplate.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\ENodeType.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TA.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TA.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TO.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TO.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CResource.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CResource.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CScheduler.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CScheduler.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CSkill.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CSkill.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CTask.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CTask.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CCity.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSP.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSP.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSPTemplate.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP1.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP1.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP2.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP2.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTPTemplate.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTPTemplate.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\TTPJavaEvalData.h" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\dataStructures\CCSV.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\fileReader\CReadUtils.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\fileReader\CReadUtils.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\CExperimentLogger.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\CExperimentLogger.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\ErrorUtils.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\ErrorUtils.h" />
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\random\CRandom.cpp" />
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\random\CRandom.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\user\Desktop\iMOPSE3\optimizer\build\ZERO_CHECK.vcxproj">
+      <Project>{042F2318-4CB1-3168-BFAD-C3955FDC7D39}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

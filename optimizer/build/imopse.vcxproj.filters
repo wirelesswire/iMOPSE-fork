@@ -1,0 +1,660 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\CProgram.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\CMethodFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\configMap\CConfigFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\ANTGA\CANTGAFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\BNTGA\CBNTGAFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\MOEAD\CMOEADFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NSGAII\CNSGAIIFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2\CNTGA2Factory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNSFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\SPEA2\CSPEA2Factory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\ACO\CACOFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\DE\CDEFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\GA\CGAFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\PSO\CPSOFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\SA\CSAFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\TS\CTSFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\crossover\CCrossoverFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\initialization\CInitializationFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CALNSMutationFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMultiMutationFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMutationFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\selection\CSelectionFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CProblemFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CVRP\CCVRPFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\ECVRPTW\CECVRPTWFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\MSRCPSP\CMSRCPSP_Factory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TSP\CTSPFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TTP\CTTPFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\configMap\SConfigMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\ANTGA\CANTGA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\BNTGA\CBNTGA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\MOEAD\CMOEAD.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NSGAII\CNSGAII.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2\CNTGA2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNS.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\SPEA2\CSPEA2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\DasDennis\CDasDennis.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\archive\ArchiveUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\clustering\CNonDominatedSorting.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\TSP-BASED\CACO_TSP.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\DEGR\CDE.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GA\CGA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHH.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHFactory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHIndividual.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHCrossover.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHInitialization.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHMutation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\PSO\CPSO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\SA\CSA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\TS\CTS.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\aggregatedFitness\CAggregatedFitness.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\experiment\CSOExperimentUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CCVRP_OX.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CTTP_OS_SX.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CUniformCX.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CECVRPTWInitialization.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CInitialization.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCVRPReverseFlip.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCheapestResourceMutation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CLeastAssignedResourceMutation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CRandomBit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CTTPReverseFlip.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientInsertion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientRemoval.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientInsertion.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientRemoval.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CFitnessTournament.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CGapSelectionByRandomDim.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CRankedTournament.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRP.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRPTemplate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTW.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWSolution.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWTemplate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TA.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CResource.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CScheduler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CSkill.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CTask.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSP.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP1.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTPTemplate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\fileReader\CReadUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\CExperimentLogger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\ErrorUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\random\CRandom.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\CProgram.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\SProgramParams.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\CMethodFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\configMap\CConfigFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\ANTGA\CANTGAFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\BNTGA\CBNTGAFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\MOEAD\CMOEADFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NSGAII\CNSGAIIFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2\CNTGA2Factory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNSFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\MO\SPEA2\CSPEA2Factory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\ACO\CACOFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\DE\CDEFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\GA\CGAFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\PSO\CPSOFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\SA\CSAFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\methods\SO\TS\CTSFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\crossover\CCrossoverFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\initialization\CInitializationFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CALNSMutationFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMultiMutationFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\mutation\CMutationFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\method\operators\selection\CSelectionFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CProblemFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\CVRP\CCVRPFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\ECVRPTW\CECVRPTWFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\MSRCPSP\CMSRCPSP_Factory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TSP\CTSPFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\factories\problem\TTP\CTTPFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\AGeneticMethod.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\AMethod.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\SMethodParams.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\configMap\SConfigMap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\AIndividual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\MO\SMOIndividual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SGenotype.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SO\SParticle.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\individual\SO\SSOIndividual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\AMOGeneticMethod.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\ANTGA\CANTGA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\BNTGA\CBNTGA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\MOEAD\CMOEAD.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NSGAII\CNSGAII.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2\CNTGA2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\NTGA2_ALNS\CNTGA2_ALNS.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\SPEA2\CSPEA2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\DasDennis\CDasDennis.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\archive\ArchiveUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\MO\utils\clustering\CNonDominatedSorting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\CACO.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ACO\TSP-BASED\CACO_TSP.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ASOGeneticMethod.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\ASOMethod.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\CAggregatedFitness.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\DEGR\CDE.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GA\CGA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHH.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHFactory.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\CGPHHIndividual.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\GPHHUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\AGPHHNode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\functions\CFunctions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\nodes\terminals\CTerminals.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHCrossover.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHInitialization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\GPHH\operators\CGPHHMutation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\PSO\CPSO.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\SA\CSA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\TS\CTS.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\aggregatedFitness\CAggregatedFitness.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\methods\SO\utils\experiment\CSOExperimentUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\AMultiOperator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\CAtomicOperator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\SAtomicOperatorData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CCreditRouletteMultiOperator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CInvCreditRouletteMultiOperator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\multiOperator\operatorSelectors\CUniformMultiOperator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\ACrossover.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CCVRP_OX.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CTTP_OS_SX.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\crossover\crossovers\CUniformCX.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\AInitialization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CECVRPTWInitialization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\initialization\initializations\CInitialization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\AMutation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCVRPReverseFlip.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CCheapestResourceMutation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CLeastAssignedResourceMutation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CRandomBit.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\CTTPReverseFlip.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientInsertion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWRandomClientRemoval.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientInsertion.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\mutation\mutations\ECVRPTW\CECVRPTWShawClientRemoval.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\ASelection.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CFitnessTournament.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CGapSelectionByRandomDim.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\method\operators\selection\selections\CRankedTournament.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\AProblem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\SProblemEncoding.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRP.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\CVRP\CCVRPTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTW.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWSolution.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\CECVRPTWTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\ECVRPTW\ENodeType.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TA.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CMSRCPSP_TO.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CResource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CScheduler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CSkill.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\MSRCPSP\CTask.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CCity.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSP.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TSP\CTSPTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTP2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\CTTPTemplate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\problem\problems\TTP\TTPJavaEvalData.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\dataStructures\CCSV.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\fileReader\CReadUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\CExperimentLogger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\logger\ErrorUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\user\Desktop\iMOPSE3\optimizer\src\utils\random\CRandom.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\user\Desktop\iMOPSE3\optimizer\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{00B9EB39-531D-3A47-BB4B-078106517E85}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{88C88419-E66E-3F36-9242-CDDF653CA7D4}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
