@@ -4,6 +4,7 @@
 #include "../../../../utils/logger/ErrorUtils.h"
 #include "nodes/terminals/CTerminals.h"
 #include <iostream>
+#include <chrono>
 using std::cout;
 using std::endl;
 CGPHH::CGPHH(
@@ -43,14 +44,18 @@ void CGPHH::RunOptimization()
         CreateIndividual();
     }
     
-    CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig);
-    // CSOExperimentUtils::AddExperimentData(generation, m_Population); // Replaced by custom logger
+    
+    // Initial generation logging
+    CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, 0);
 
     while (generation < m_GenerationLimit)
     {
+        auto start = std::chrono::high_resolution_clock::now();
         EvolveToNextGeneration();
-        CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig);
-        // CSOExperimentUtils::AddExperimentData(generation, m_Population);
+        auto end = std::chrono::high_resolution_clock::now();
+        long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        
+        CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, duration);
         generation++;
     }
 
@@ -123,6 +128,9 @@ void CGPHH::Evaluate(CGPHHIndividual& ind) {
     
     std::vector<bool> visited(cities.size(), false);
     int visitedCount = 0;
+    
+    ind.m_Genotype.m_IntGenotype.clear();
+    ind.m_Genotype.m_IntGenotype.reserve(cities.size());
     
     
     // Count customers and mark depots as visited
@@ -219,6 +227,7 @@ void CGPHH::Evaluate(CGPHHIndividual& ind) {
         
         visited[bestCandidate] = true;
         visitedCount++; // This is correct - increment after marking visited
+        ind.m_Genotype.m_IntGenotype.push_back(bestCandidate);
     }
     
     // Return to depot

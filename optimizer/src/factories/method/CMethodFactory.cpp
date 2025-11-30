@@ -120,6 +120,7 @@ void CMethodFactory::DeleteObjects() {
     if (mutation != nullptr)
         delete mutation;
 
+
     // Call the DeleteObjects methods of other factories involved in creating the method components.
     CGAFactory::DeleteObjects();
     CSAFactory::DeleteObjects();

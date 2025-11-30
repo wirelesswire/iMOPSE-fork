@@ -6,6 +6,7 @@
 
 struct SGPHHLogConfig {
     bool EnableLogging = false;
+    bool EnableConsoleOutput = true; // New master switch for console
     int LogInterval = 1;
     bool EnableGenerationReport = false;
     bool EnableFinalReport = false;
@@ -30,7 +31,7 @@ struct SGPHHLogConfig {
 class CGPHHLogger {
 public:
     static SGPHHLogConfig LoadConfig(SConfigMap* configMap);
-    static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config);
+    static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs);
     static void LogFinalResult(const SSOIndividual* best, const SGPHHLogConfig& config);
     
 private:
