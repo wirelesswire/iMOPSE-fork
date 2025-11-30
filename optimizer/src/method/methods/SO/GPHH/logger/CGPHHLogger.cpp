@@ -34,6 +34,7 @@ SGPHHLogConfig CGPHHLogger::LoadConfig(SConfigMap* configMap) {
     if (configMap->TakeValue("LogBestFormula", val)) config.LogBestFormula = (val != 0);
     if (configMap->TakeValue("LogBestSolution", val)) config.LogBestSolution = (val != 0);
     if (configMap->TakeValue("LogPopulationDetails", val)) config.LogPopulationDetails = (val != 0);
+    if (configMap->TakeValue("LogOptimalValue", val)) config.LogOptimalValue = (val != 0);
     
     return config;
 }
@@ -51,12 +52,17 @@ std::string CGPHHLogger::GetHeader(const SGPHHLogConfig& config) {
     if (config.LogP90Fitness) ss << ";P90Fitness";
     if (config.LogP95Fitness) ss << ";P95Fitness";
     if (config.LogBestDistance) ss << ";BestDistance";
+    if (config.LogOptimalValue) ss << ";OptimalValue";
     if (config.LogBestFormula) ss << ";BestFormula";
     if (config.LogBestSolution) ss << ";BestSolution";
     return ss.str();
 }
 
 void CGPHHLogger::LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs) {
+    LogGeneration(generation, population, config, durationMs, 0.0f);
+}
+
+void CGPHHLogger::LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs, float optimalValue) {
     if (!config.EnableLogging) return;
     if (generation % config.LogInterval != 0) return;
     
@@ -95,41 +101,45 @@ void CGPHHLogger::LogGeneration(int generation, const std::vector<SSOIndividual*
         return a->m_Fitness < b->m_Fitness;
     });
     CGPHHIndividual* bestInd = static_cast<CGPHHIndividual*>(*it);
-    
+ 
     // Console output
     if (config.EnableConsoleOutput) {
         std::cout << "Gen " << generation << ": Best=" << bestFitness << " Avg=" << avgFitness << " Time=" << durationMs << "ms";
-        if (config.LogBestFormula && bestInd->m_Root) {
-             std::cout << " Formula=" << bestInd->m_Root->ToString();
+        if (config.LogOptimalValue && optimalValue > 0.0f) {
+            std::cout << " Optimal=" << optimalValue;
+         }
+   if (config.LogBestFormula && bestInd->m_Root) {
+ std::cout << " Formula=" << bestInd->m_Root->ToString();
         }
         std::cout << std::endl;
     }
     
     // CSV output
     if (config.EnableGenerationReport) {
-        std::stringstream ss;
+    std::stringstream ss;
         ss << generation;
         
         if (config.LogGenerationTime) ss << ";" << durationMs;
         if (config.LogBestFitness) ss << ";" << bestFitness;
         if (config.LogAvgFitness) ss << ";" << avgFitness;
-        if (config.LogWorstFitness) ss << ";" << worstFitness;
+     if (config.LogWorstFitness) ss << ";" << worstFitness;
         if (config.LogStdDevFitness) ss << ";" << stdDev;
         if (config.LogMedianFitness) ss << ";" << median;
         if (config.LogVarianceFitness) ss << ";" << variance;
         if (config.LogP90Fitness) ss << ";" << p90;
-        if (config.LogP95Fitness) ss << ";" << p95;
+    if (config.LogP95Fitness) ss << ";" << p95;
         
         if (config.LogBestDistance) ss << ";" << bestInd->m_Evaluation[0];
-        if (config.LogBestFormula) ss << ";" << (bestInd->m_Root ? bestInd->m_Root->ToString() : "null");
-        if (config.LogBestSolution) {
+  if (config.LogOptimalValue) ss << ";" << optimalValue;
+    if (config.LogBestFormula) ss << ";" << (bestInd->m_Root ? bestInd->m_Root->ToString() : "null");
+   if (config.LogBestSolution) {
             ss << ";";
-            for (size_t i = 0; i < bestInd->m_Genotype.m_IntGenotype.size(); ++i) {
-                ss << bestInd->m_Genotype.m_IntGenotype[i] << (i < bestInd->m_Genotype.m_IntGenotype.size() - 1 ? " " : "");
+  for (size_t i = 0; i < bestInd->m_Genotype.m_IntGenotype.size(); ++i) {
+        ss << bestInd->m_Genotype.m_IntGenotype[i] << (i < bestInd->m_Genotype.m_IntGenotype.size() - 1 ? " " : "");
             }
         }
         
-        CExperimentLogger::AddLine(ss.str().c_str());
+    CExperimentLogger::AddLine(ss.str().c_str());
     }
 }
 

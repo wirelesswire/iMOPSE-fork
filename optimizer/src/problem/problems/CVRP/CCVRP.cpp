@@ -14,31 +14,14 @@ CCVRP::CCVRP(CCVRPTemplate &cvrpBase) : m_CVRPTemplate(cvrpBase) {
     };
 }
 
+
 SProblemEncoding &CCVRP::GetProblemEncoding() {
     return m_ProblemEncoding;
 }
 
 size_t CCVRP::GetNearestDepotIdx(const size_t cityIdx) {
-    float minDist = FLT_MAX;
-    size_t chosenIdx;
-    auto distMtx = m_CVRPTemplate.GetDistMtx();
-    auto depotIndexes = m_CVRPTemplate.GetDepots();
-    auto cities = m_CVRPTemplate.GetCities();
-
-    for (const auto idx: depotIndexes) {
-        int depot_index;
-        for (int i =0;i<cities.size();i++){
-            if (cities[i].m_ID==idx){
-                depot_index=i;
-                break;
-            }
-        }
-        if (distMtx[cityIdx][depot_index] < minDist) {
-            chosenIdx = depot_index;
-            minDist = distMtx[cityIdx][depot_index];
-        }
-    }
-    return chosenIdx;
+    // Use the pre-computed cache from template
+    return m_CVRPTemplate.GetCachedNearestDepotIdx(cityIdx);
 }
 
 void CCVRP::Evaluate(AIndividual& individual) {

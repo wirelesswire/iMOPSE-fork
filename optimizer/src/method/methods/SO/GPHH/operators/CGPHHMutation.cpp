@@ -1,28 +1,55 @@
 #include "CGPHHMutation.h"
 
-CGPHHMutation::CGPHHMutation(int maxDepth, const std::vector<std::string>& terminals, const std::vector<std::string>& functions)
-    : m_MaxDepth(maxDepth), m_Terminals(terminals), m_Functions(functions) {
+CGPHHMutation::CGPHHMutation(int maxDepth, const std::vector<std::string>& terminals, 
+    const std::vector<std::string>& functions, float pointMutationRate, float subtreeMutationRate)
+    : m_MaxDepth(maxDepth), m_Terminals(terminals), m_Functions(functions),
+      m_PointMutationRate(pointMutationRate), m_SubtreeMutationRate(subtreeMutationRate) {
 }
 
 void CGPHHMutation::Mutate(SProblemEncoding& problemEncoding, AIndividual &child) {
     CGPHHIndividual& ind = static_cast<CGPHHIndividual&>(child);
     
+    float randomValue = (float)rand() / RAND_MAX;
+    
+    if (randomValue < m_PointMutationRate) {
+   PerformPointMutation(ind);
+  } else if (randomValue < m_PointMutationRate + m_SubtreeMutationRate) {
+     PerformSubtreeMutation(ind);
+    }
+    
+  // After mutation, prune tree to ensure it doesn't exceed max depth
+    GPHHUtils::PruneTreeToDepth(ind.m_Root, 0, m_MaxDepth, m_Terminals);
+}
+
+void CGPHHMutation::PerformPointMutation(CGPHHIndividual& ind) {
     std::vector<GPHHUtils::NodeInfo> nodes;
     GPHHUtils::CollectNodesInfo(ind.m_Root, nullptr, false, nodes);
     
     if (nodes.empty()) return;
     
     int idx = rand() % nodes.size();
+    GPHHUtils::PointMutateNode(ind.m_Root, nodes[idx], m_Terminals, m_Functions);
+}
+
+void CGPHHMutation::PerformSubtreeMutation(CGPHHIndividual& ind) {
+    std::vector<GPHHUtils::NodeInfo> nodes;
+    GPHHUtils::CollectNodesInfo(ind.m_Root, nullptr, false, nodes);
     
-    // Generate new subtree
-    // We should probably limit depth based on where we are attaching it, 
-    // but for now just use maxDepth or a smaller value (e.g. 2-4) for mutation to avoid bloat.
-    // Let's use a small depth for mutation like 2-4.
-    int mutationDepth = 2 + (rand() % 3); 
-    if (mutationDepth > m_MaxDepth) mutationDepth = m_MaxDepth;
+  if (nodes.empty()) return;
+    
+    int idx = rand() % nodes.size();
+    
+    // Calculate remaining depth available at this node
+    int currentDepth = nodes[idx].depth;
+    int remainingDepth = m_MaxDepth - currentDepth;
+    
+    // Generate new subtree with appropriate depth
+    int mutationDepth = 2 + (rand() % 3); // Random depth 2-4
+    if (mutationDepth > remainingDepth) mutationDepth = remainingDepth;
+    if (mutationDepth < 1) mutationDepth = 1;
     
     AGPHHNode* newSubtree = GPHHUtils::GenerateRandomTree(mutationDepth, m_Terminals, m_Functions, false);
-    
+  
     // Replace
     GPHHUtils::ReplaceNode(ind.m_Root, nodes[idx], newSubtree);
 }

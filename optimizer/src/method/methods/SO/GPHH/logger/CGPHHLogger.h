@@ -26,12 +26,14 @@ struct SGPHHLogConfig {
     bool LogBestFormula = false;
     bool LogBestSolution = false;
     bool LogPopulationDetails = false;
+    bool LogOptimalValue = false;
 };
 
 class CGPHHLogger {
 public:
     static SGPHHLogConfig LoadConfig(SConfigMap* configMap);
     static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs);
+    static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs, float optimalValue);
     static void LogFinalResult(const SSOIndividual* best, const SGPHHLogConfig& config);
     
 private:

@@ -7,3 +7,4 @@ file(GLOB_RECURSE SOURCES "src/*.h" "src/*.cpp")
 
 include_directories(src)
 add_executable(imopse ${SOURCES})
+

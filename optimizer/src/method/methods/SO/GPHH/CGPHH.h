@@ -31,8 +31,8 @@ private:
     CFitnessTournament& m_FitnessTournament;
     int m_PopulationSize;
     int m_GenerationLimit;
+    int m_EliteSize;
     
-    // Cache for CVRP data to avoid repeated lookups
     // Cache for CVRP data to avoid repeated lookups
     CCVRP* m_CVRP;
     

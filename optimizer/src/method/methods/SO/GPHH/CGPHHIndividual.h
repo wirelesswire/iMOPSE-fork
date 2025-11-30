@@ -2,6 +2,8 @@
 
 #include "../../../individual/SO/SSOIndividual.h"
 #include "nodes/AGPHHNode.h"
+#include "nodes/functions/CFunctions.h"
+#include <vector>
 
 class CGPHHIndividual : public SSOIndividual {
 public:
@@ -11,6 +13,17 @@ public:
 
     AGPHHNode* m_Root;
 
-    // Helper to clear tree
     void Clear();
+    
+    // Flatten tree to postorder for iterative evaluation
+    void FlattenTree();
+    
+    // Iterative evaluation (faster than recursive)
+    float EvaluateIterative(const SGPHHContext& context);
+    
+private:
+    std::vector<AGPHHNode*> m_PostOrderNodes;
+    bool m_IsFlattened;
+    
+    void PostOrderTraversal(AGPHHNode* node, std::vector<AGPHHNode*>& nodes);
 };

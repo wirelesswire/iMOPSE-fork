@@ -6,20 +6,37 @@
 #include <algorithm>
 
 struct SGPHHContext {
-    float distanceToCandidate;
-    float candidateDemand;
-    float remainingCapacity;
-    float distToNextClosest; // ncc
-    // Add more if needed
+	float distanceToCandidate;
+	float candidateDemand;
+	float remainingCapacity;
+	float distToNextClosest; // ncc
+	// Add more if needed
+};
+
+enum class EGPHHNodeType {
+	Terminal,
+	Add,
+	Sub,
+	Mul,
+	Div,
+	Min,
+	Max
 };
 
 class AGPHHNode {
 public:
-    virtual ~AGPHHNode() = default;
+	virtual ~AGPHHNode() = default;
 
-    virtual float Evaluate(const SGPHHContext& context) = 0;
-    virtual AGPHHNode* Clone() = 0;
-    
-    // For debugging/logging
-    virtual std::string ToString() = 0;
+	virtual float Evaluate(const SGPHHContext& context) = 0;
+	virtual AGPHHNode* Clone() = 0;
+
+	// For iterative evaluation
+	virtual EGPHHNodeType GetNodeType() const = 0;
+	virtual bool IsTerminal() const = 0;
+
+	// For debugging/logging
+	virtual std::string ToString() = 0;
+
+	// Cached evaluation result for stack-free iterative evaluation
+	mutable float m_CachedResult = 0.0f;
 };

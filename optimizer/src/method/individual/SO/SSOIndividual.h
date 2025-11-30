@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <vector>
@@ -11,7 +10,7 @@ public:
             : AIndividual(genotype, evaluation, normalizedEvaluation)
     {}
 
-    SSOIndividual(const SSOIndividual &other) : AIndividual(other)
+    SSOIndividual(const SSOIndividual &other) : AIndividual(other), m_Fitness(other.m_Fitness)
     {};
     
     float m_Fitness = 0;

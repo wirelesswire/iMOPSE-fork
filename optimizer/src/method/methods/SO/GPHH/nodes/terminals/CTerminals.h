@@ -12,6 +12,8 @@ public:
     }
     AGPHHNode* Clone() override { return new CDist(); }
     std::string ToString() override { return "Dist"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 };
 
 // Customer demand
@@ -22,6 +24,8 @@ public:
     }
     AGPHHNode* Clone() override { return new CDemand(); }
     std::string ToString() override { return "Demand"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 };
 
 // Vehicle remaining capacity
@@ -32,6 +36,8 @@ public:
     }
     AGPHHNode* Clone() override { return new CRemCapacity(); }
     std::string ToString() override { return "RC"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 };
 
 // Ratio of demand to remaining capacity
@@ -43,6 +49,8 @@ public:
     }
     AGPHHNode* Clone() override { return new CDemandRemCapRatio(); }
     std::string ToString() override { return "DRC"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 };
 
 // Next closest customer
@@ -53,6 +61,8 @@ public:
     }
     AGPHHNode* Clone() override { return new CNextClosest(); }
     std::string ToString() override { return "NCC"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 };
 
 // Constant value (-1 to 1)
@@ -69,6 +79,8 @@ public:
         ss << m_Value;
         return ss.str();
     }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Terminal; }
+    bool IsTerminal() const override { return true; }
 
 private:
     float m_Value;

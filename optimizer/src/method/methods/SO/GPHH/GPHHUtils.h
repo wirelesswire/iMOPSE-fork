@@ -75,16 +75,17 @@ public:
         AGPHHNode* node;
         AGPHHNode* parent;
         bool isLeftChild; // true if left, false if right
+        int depth; // depth of this node
     };
     
-    static void CollectNodesInfo(AGPHHNode* node, AGPHHNode* parent, bool isLeft, std::vector<NodeInfo>& info) {
+    static void CollectNodesInfo(AGPHHNode* node, AGPHHNode* parent, bool isLeft, std::vector<NodeInfo>& info, int depth = 0) {
         if (!node) return;
-        info.push_back({node, parent, isLeft});
+        info.push_back({node, parent, isLeft, depth});
         
         CFunction* func = dynamic_cast<CFunction*>(node);
         if (func) {
-            CollectNodesInfo(func->GetLeft(), node, true, info);
-            CollectNodesInfo(func->GetRight(), node, false, info);
+            CollectNodesInfo(func->GetLeft(), node, true, info, depth + 1);
+            CollectNodesInfo(func->GetRight(), node, false, info, depth + 1);
         }
     }
     
@@ -105,13 +106,89 @@ public:
         }
     }
     
+    // Point mutation: replace a node with another of the same type (terminal or function)
+    static void PointMutateNode(AGPHHNode*& root, const NodeInfo& target, 
+        const std::vector<std::string>& terminals, 
+        const std::vector<std::string>& functions) {
+        CFunction* targetFunc = dynamic_cast<CFunction*>(target.node);
+        
+        if (targetFunc) {
+  // It's a function - replace with different function but keep children
+     std::string newFuncName = functions[rand() % functions.size()];
+AGPHHNode* left = targetFunc->GetLeft();
+         AGPHHNode* right = targetFunc->GetRight();
+       
+            // Clone children before deleting parent
+      AGPHHNode* leftClone = left->Clone();
+            AGPHHNode* rightClone = right->Clone();
+            
+AGPHHNode* newFunc = CreateFunction(newFuncName, leftClone, rightClone);
+    
+            if (target.parent == nullptr) {
+   delete root;
+    root = newFunc;
+       } else {
+       CFunction* parentFunc = dynamic_cast<CFunction*>(target.parent);
+     if (target.isLeftChild) {
+            delete parentFunc->GetLeft();
+        parentFunc->SetLeft(newFunc);
+             } else {
+  delete parentFunc->GetRight();
+   parentFunc->SetRight(newFunc);
+      }
+            }
+        } else {
+            // It's a terminal - replace with different terminal
+     std::string newTerminalName = terminals[rand() % terminals.size()];
+         AGPHHNode* newTerminal = CreateTerminal(newTerminalName);
+   
+            if (target.parent == nullptr) {
+        delete root;
+       root = newTerminal;
+            } else {
+   CFunction* parentFunc = dynamic_cast<CFunction*>(target.parent);
+    if (target.isLeftChild) {
+          delete parentFunc->GetLeft();
+            parentFunc->SetLeft(newTerminal);
+  } else {
+       delete parentFunc->GetRight();
+           parentFunc->SetRight(newTerminal);
+     }
+        }
+        }
+    }
+    
+    // Prune tree to max depth by replacing deep branches with terminals
+    static void PruneTreeToDepth(AGPHHNode*& node, int currentDepth, int maxDepth, 
+        const std::vector<std::string>& terminals) {
+        if (!node) return;
+        
+        if (currentDepth >= maxDepth) {
+  // Replace this node with a terminal
+            AGPHHNode* terminal = CreateTerminal(terminals[rand() % terminals.size()]);
+ delete node;
+       node = terminal;
+            return;
+    }
+        
+    CFunction* func = dynamic_cast<CFunction*>(node);
+        if (func) {
+       AGPHHNode* left = func->GetLeft();
+         AGPHHNode* right = func->GetRight();
+            PruneTreeToDepth(left, currentDepth + 1, maxDepth, terminals);
+    PruneTreeToDepth(right, currentDepth + 1, maxDepth, terminals);
+    func->SetLeft(left);
+            func->SetRight(right);
+        }
+    }
+    
     // Deep clone is handled by Clone().
     
     static int GetDepth(AGPHHNode* node) {
         if (!node) return 0;
         CFunction* func = dynamic_cast<CFunction*>(node);
-        if (func) {
-            return 1 + std::max(GetDepth(func->GetLeft()), GetDepth(func->GetRight()));
+if (func) {
+    return 1 + std::max(GetDepth(func->GetLeft()), GetDepth(func->GetRight()));
         }
         return 1;
     }

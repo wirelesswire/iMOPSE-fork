@@ -17,6 +17,8 @@ public:
     AGPHHNode* GetRight() { return m_Right; }
     void SetLeft(AGPHHNode* node) { m_Left = node; }
     void SetRight(AGPHHNode* node) { m_Right = node; }
+    
+    bool IsTerminal() const override { return false; }
 
 protected:
     AGPHHNode* m_Left;
@@ -31,6 +33,7 @@ public:
     }
     AGPHHNode* Clone() override { return new CAdd(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "(" + m_Left->ToString() + " + " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Add; }
 };
 
 class CSub : public CFunction {
@@ -41,6 +44,7 @@ public:
     }
     AGPHHNode* Clone() override { return new CSub(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "(" + m_Left->ToString() + " - " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Sub; }
 };
 
 class CMul : public CFunction {
@@ -51,6 +55,7 @@ public:
     }
     AGPHHNode* Clone() override { return new CMul(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "(" + m_Left->ToString() + " * " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Mul; }
 };
 
 class CDiv : public CFunction {
@@ -63,6 +68,7 @@ public:
     }
     AGPHHNode* Clone() override { return new CDiv(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "(" + m_Left->ToString() + " / " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Div; }
 };
 
 class CMin : public CFunction {
@@ -73,6 +79,7 @@ public:
     }
     AGPHHNode* Clone() override { return new CMin(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "min(" + m_Left->ToString() + ", " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Min; }
 };
 
 class CMax : public CFunction {
@@ -83,4 +90,5 @@ public:
     }
     AGPHHNode* Clone() override { return new CMax(m_Left->Clone(), m_Right->Clone()); }
     std::string ToString() override { return "max(" + m_Left->ToString() + ", " + m_Right->ToString() + ")"; }
+    EGPHHNodeType GetNodeType() const override { return EGPHHNodeType::Max; }
 };

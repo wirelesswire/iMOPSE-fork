@@ -5,238 +5,323 @@
 #include "nodes/terminals/CTerminals.h"
 #include <iostream>
 #include <chrono>
+#include <algorithm>
+#include <limits>
 using std::cout;
 using std::endl;
-CGPHH::CGPHH(
-        std::vector<float> &objectiveWeights,
-        AProblem &evaluator,
-        AInitialization &initialization,
-        CFitnessTournament &fitnessTournament,
-        ACrossover &crossover,
-        AMutation &mutation,
-        SConfigMap *configMap
-) : ASOGeneticMethod(evaluator, initialization, crossover, mutation, objectiveWeights),
-    m_FitnessTournament(fitnessTournament)
-{
-    
-    configMap->TakeValue("PopulationSize", m_PopulationSize);
-    m_Population.reserve(m_PopulationSize);
-    ErrorUtils::LowerThanZeroI("GPHH", "PopulationSize", m_PopulationSize);
 
-    configMap->TakeValue("GenerationLimit", m_GenerationLimit);
-    ErrorUtils::LowerThanZeroI("GPHH", "GenerationLimit", m_GenerationLimit);
-    
-    m_LogConfig = CGPHHLogger::LoadConfig(configMap);
-    
-    m_CVRP = dynamic_cast<CCVRP*>(&evaluator);
-    if (!m_CVRP) {
-        throw std::runtime_error("GPHH currently only supports CVRP");
-    }
+CGPHH::CGPHH(
+	std::vector<float>& objectiveWeights,
+	AProblem& evaluator,
+	AInitialization& initialization,
+	CFitnessTournament& fitnessTournament,
+	ACrossover& crossover,
+	AMutation& mutation,
+	SConfigMap* configMap
+) : ASOGeneticMethod(evaluator, initialization, crossover, mutation, objectiveWeights),
+m_FitnessTournament(fitnessTournament)
+{
+
+	configMap->TakeValue("PopulationSize", m_PopulationSize);
+	m_Population.reserve(m_PopulationSize);
+	ErrorUtils::LowerThanZeroI("GPHH", "PopulationSize", m_PopulationSize);
+
+	configMap->TakeValue("GenerationLimit", m_GenerationLimit);
+	ErrorUtils::LowerThanZeroI("GPHH", "GenerationLimit", m_GenerationLimit);
+
+	m_EliteSize = 0;
+	configMap->TakeValue("EliteSize", m_EliteSize);
+	if (m_EliteSize < 0) m_EliteSize = 0;
+	if (m_EliteSize > m_PopulationSize) m_EliteSize = m_PopulationSize;
+
+	m_LogConfig = CGPHHLogger::LoadConfig(configMap);
+
+	m_CVRP = dynamic_cast<CCVRP*>(&evaluator);
+	if (!m_CVRP) {
+		throw std::runtime_error("GPHH currently only supports CVRP");
+	}
 }
 
 void CGPHH::RunOptimization()
 {
-    cout << "Running GPHH" << endl;
-    int generation = 0;
+	cout << "Running GPHH" << endl;
+	int generation = 0;
 
-    for (size_t i = 0; i < m_PopulationSize; ++i)
-    {
-        CreateIndividual();
-    }
-    
-    
-    // Initial generation logging
-    CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, 0);
+	for (size_t i = 0; i < m_PopulationSize; ++i)
+	{
+		CreateIndividual();
+	}
 
-    while (generation < m_GenerationLimit)
-    {
-        auto start = std::chrono::high_resolution_clock::now();
-        EvolveToNextGeneration();
-        auto end = std::chrono::high_resolution_clock::now();
-        long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-        
-        CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, duration);
-        generation++;
-    }
+	// Get optimal value from CVRP template
+	float optimalValue = m_CVRP->GetCVRPTemplate().GetOptimalValue();
 
-    auto* best = CSOExperimentUtils::FindBest(m_Population);
-    cout<< "Best individual: " << best->m_Fitness << endl;
-    CGPHHLogger::LogFinalResult(best, m_LogConfig);
-    CSOExperimentUtils::LogResultData(*best, m_Problem);
+	// Initial generation logging
+	CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, 0, optimalValue);
+
+	while (generation < m_GenerationLimit)
+	{
+		auto start = std::chrono::high_resolution_clock::now();
+		EvolveToNextGeneration();
+		auto end = std::chrono::high_resolution_clock::now();
+		long long duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+		CGPHHLogger::LogGeneration(generation, m_Population, m_LogConfig, duration, optimalValue);
+		generation++;
+	}
+
+	auto* best = CSOExperimentUtils::FindBest(m_Population);
+	cout << "Best individual: " << best->m_Fitness << endl;
+	CGPHHLogger::LogFinalResult(best, m_LogConfig);
+	CSOExperimentUtils::LogResultData(*best, m_Problem);
 }
 
 void CGPHH::CreateIndividual()
 {
-    SProblemEncoding& problemEncoding = m_Problem.GetProblemEncoding();
-    auto* newInd = static_cast<CGPHHIndividual*>(m_Initialization.CreateSOIndividual(problemEncoding));
+	SProblemEncoding& problemEncoding = m_Problem.GetProblemEncoding();
+	auto* newInd = static_cast<CGPHHIndividual*>(m_Initialization.CreateSOIndividual(problemEncoding));
 
-    Evaluate(*newInd);
-    CAggregatedFitness::CountFitness(*newInd, m_ObjectiveWeights);
+	Evaluate(*newInd);
+	CAggregatedFitness::CountFitness(*newInd, m_ObjectiveWeights);
 
-    m_Population.push_back(newInd);
+	m_Population.push_back(newInd);
 }
 
 void CGPHH::EvolveToNextGeneration()
 {
-    std::vector<SSOIndividual *> children;
-    children.reserve(m_PopulationSize);
+	//  Store elite individuals 
+	std::vector<CGPHHIndividual*> elites;
+	if (m_EliteSize > 0) {
+		// Sort population by fitness
+		std::vector<SSOIndividual*> sortedPop = m_Population;
+		std::sort(sortedPop.begin(), sortedPop.end(),
+			[](SSOIndividual* a, SSOIndividual* b) {
+				return a->m_Fitness < b->m_Fitness;
+			});
 
-    for (size_t i = 0; i < m_PopulationSize; i += 2)
-    {
-        auto* firstParent = m_FitnessTournament.Select(m_Population);
-        auto* secondParent = m_FitnessTournament.Select(m_Population);
+		// Copy elite individuals
+		for (int i = 0; i < m_EliteSize && i < sortedPop.size(); ++i) {
+			elites.push_back(new CGPHHIndividual(*static_cast<CGPHHIndividual*>(sortedPop[i])));
+		}
+	}
 
-        auto* firstChild = new CGPHHIndividual(*static_cast<CGPHHIndividual*>(firstParent));
-        auto* secondChild = new CGPHHIndividual(*static_cast<CGPHHIndividual*>(secondParent));
+	std::vector<SSOIndividual*> children;
+	children.reserve(m_PopulationSize);
 
-        m_Crossover.Crossover(
-                m_Problem.GetProblemEncoding(),
-                *firstParent,
-                *secondParent,
-                *firstChild,
-                *secondChild
-        );
+	for (size_t i = 0; i < m_PopulationSize; i += 2)
+	{
+		auto* firstParent = m_FitnessTournament.Select(m_Population);
+		auto* secondParent = m_FitnessTournament.Select(m_Population);
 
-        m_Mutation.Mutate(m_Problem.GetProblemEncoding(), *firstChild);
-        m_Mutation.Mutate(m_Problem.GetProblemEncoding(), *secondChild);
+		auto* firstChild = new CGPHHIndividual(*static_cast<CGPHHIndividual*>(firstParent));
+		auto* secondChild = new CGPHHIndividual(*static_cast<CGPHHIndividual*>(secondParent));
 
-        Evaluate(*firstChild);
-        CAggregatedFitness::CountFitness(*firstChild, m_ObjectiveWeights);
-        Evaluate(*secondChild);
-        CAggregatedFitness::CountFitness(*secondChild, m_ObjectiveWeights);
+		m_Crossover.Crossover(
+			m_Problem.GetProblemEncoding(),
+			*firstParent,
+			*secondParent,
+			*firstChild,
+			*secondChild
+		);
 
-        children.emplace_back(firstChild);
-        children.emplace_back(secondChild);
-    }
+		m_Mutation.Mutate(m_Problem.GetProblemEncoding(), *firstChild);
+		m_Mutation.Mutate(m_Problem.GetProblemEncoding(), *secondChild);
 
-    for (auto& i: m_Population)
-    {
-        delete i;
-    }
+		Evaluate(*firstChild);
+		CAggregatedFitness::CountFitness(*firstChild, m_ObjectiveWeights);
+		Evaluate(*secondChild);
+		CAggregatedFitness::CountFitness(*secondChild, m_ObjectiveWeights);
 
-    m_Population.clear();
-    m_Population.swap(children);
+		children.emplace_back(firstChild);
+		children.emplace_back(secondChild);
+	}
+
+	if (m_EliteSize > 0 && !elites.empty()) {
+		// Sort children by fitness (worst first)
+		std::sort(children.begin(), children.end(),
+			[](SSOIndividual* a, SSOIndividual* b) {
+				return a->m_Fitness > b->m_Fitness;
+			});
+
+		// Replace worst  with elites
+		for (size_t i = 0; i < elites.size() && i < children.size(); ++i) {
+			delete children[i];
+			children[i] = elites[i];
+		}
+	}
+
+	for (auto& i : m_Population)
+	{
+		delete i;
+	}
+
+	m_Population.clear();
+	m_Population.swap(children);
 }
 
 void CGPHH::Evaluate(CGPHHIndividual& ind) {
 
-    CCVRPTemplate& templateData = m_CVRP->GetCVRPTemplate();
-    const auto& cities = templateData.GetCities();
-    const auto& distMtx = templateData.GetDistMtx();
-    const auto& depots = templateData.GetDepots();
-    int capacity = templateData.GetCapacity();
-    
-    std::vector<bool> visited(cities.size(), false);
-    int visitedCount = 0;
-    
-    ind.m_Genotype.m_IntGenotype.clear();
-    ind.m_Genotype.m_IntGenotype.reserve(cities.size());
-    
-    
-    // Count customers and mark depots as visited
-    int customerCount = 0;
-    for (size_t i = 0; i < cities.size(); ++i) {
-        bool isDepot = false;
-        for (size_t d : depots) {
-            if (cities[i].m_ID == d) {
-                isDepot = true;
-                visited[i] = true; // Mark depot as visited but don't increment visitedCount
-                break;
-            }
-        }
-        if (!isDepot) customerCount++;
-    }
-    
-    int currentLoc = -1;
-    size_t firstDepotId = depots[0];
-    for(size_t i=0; i<cities.size(); ++i) {
-        if(cities[i].m_ID == firstDepotId) {
-            currentLoc = i;
-            break;
-        }
-    }
-    float currentLoad = 0;
-    float totalDistance = 0;
-    
-    while (visitedCount < customerCount) {
-        // Find candidates (only unvisited cities)
-        std::vector<int> candidates;
-        for (size_t i = 0; i < cities.size(); ++i) {
-            if (!visited[i]) {
-                candidates.push_back(i);
-            }
-        }
-        
-        if (candidates.empty()) break;
-        
-        
-        int bestCandidate = candidates[0]; // FIX: Use first candidate from list, not index 0
+	CCVRPTemplate& templateData = m_CVRP->GetCVRPTemplate();
+	const auto& cities = templateData.GetCities();
+	const auto& distMtx = templateData.GetDistMtx();
+	const auto& depots = templateData.GetDepots();
+	int capacity = templateData.GetCapacity();
 
-        SGPHHContext context;
-        context.distanceToCandidate = distMtx[currentLoc][candidates[0]];
-        context.candidateDemand = cities[candidates[0]].m_demand;
-        context.remainingCapacity = capacity - currentLoad;
 
-        float bestScore = ind.m_Root->Evaluate(context); 
 
-        for (size_t i = 1; i < candidates.size(); ++i) { // FIX: Changed int to size_t
-            int candidate = candidates[i];  
+	// Flatten tree 
+	ind.FlattenTree();
 
-            SGPHHContext context;
-            context.distanceToCandidate = distMtx[currentLoc][candidate];
-            context.candidateDemand = cities[candidate].m_demand;
-            context.remainingCapacity = capacity - currentLoad;
-            
-            // Calculate NCC (Next Closest Customer)
-            float minNextDist = 1e9;
-            for (int other : candidates) {
-                if (other != candidate) {
-                    float d = distMtx[candidate][other];
-                    if (d < minNextDist) minNextDist = d;
-                }
-            }
-            if (minNextDist > 1e8) minNextDist = 0;
-            context.distToNextClosest = minNextDist;
-            
-            float score = ind.m_Root->Evaluate(context);
+	// Build list of customer indices (exclude depots)
+	std::vector<int> unvisited;
+	unvisited.reserve(cities.size());
 
-            if (score > bestScore) {
-                bestScore = score;
-                bestCandidate = candidate;
-            }
-        }
-        
-        // Move to best candidate
-        // Check capacity
-        if (currentLoad + cities[bestCandidate].m_demand > capacity) {
-            // Go to depot first
-            size_t nearestDepot = m_CVRP->GetNearestDepotIdx(currentLoc);
-            totalDistance += distMtx[currentLoc][nearestDepot];
-            currentLoad = 0;
-            currentLoc = nearestDepot;
-            
-            // Now move from depot to candidate
-            totalDistance += distMtx[currentLoc][bestCandidate];
-            currentLoad += cities[bestCandidate].m_demand;
-            currentLoc = bestCandidate;
-        } else {
-            totalDistance += distMtx[currentLoc][bestCandidate];
-            currentLoad += cities[bestCandidate].m_demand;
-            currentLoc = bestCandidate;
-        }
-        
-        visited[bestCandidate] = true;
-        visitedCount++; // This is correct - increment after marking visited
-        ind.m_Genotype.m_IntGenotype.push_back(bestCandidate);
-    }
-    
-    // Return to depot
-    size_t nearestDepot = m_CVRP->GetNearestDepotIdx(currentLoc);
-    totalDistance += distMtx[currentLoc][nearestDepot];
-    
-    if(totalDistance < 1000) {
-        totalDistance = 1e9; // Penalize invalid solutions
-    }
-    ind.m_Evaluation[0] = totalDistance;
-    ind.m_NormalizedEvaluation[0] = totalDistance; 
+	for (size_t i = 0; i < cities.size(); ++i) {
+		bool isDepot = false;
+		for (size_t d : depots) {
+			if (cities[i].m_ID == d) {
+				isDepot = true;
+				break;
+			}
+		}
+		if (!isDepot) {
+			unvisited.push_back(i);
+		}
+	}
+
+
+
+	const int customerCount = unvisited.size();
+
+	ind.m_Genotype.m_IntGenotype.clear();
+	ind.m_Genotype.m_IntGenotype.reserve(customerCount);
+
+	// Find first depot
+	int currentLoc = -1;
+	size_t firstDepotId = depots[0];
+	for (size_t i = 0; i < cities.size(); ++i) {
+		if (cities[i].m_ID == firstDepotId) {
+			currentLoc = i;
+			break;
+		}
+	}
+
+
+	float currentLoad = 0;
+	float totalDistance = 0;
+
+	std::vector<bool> isUnvisited(cities.size(), false);
+	for (int idx : unvisited) {
+		isUnvisited[idx] = true;
+	}
+
+	// Pre-allocate NCC cache and nearest neighbor pointers - OPTIMIZATION
+	std::vector<float> nccCache(cities.size(), 0.0f);
+	std::vector<size_t> nccPointer(cities.size(), 0); // Track position in nearest neighbor list
+	
+	// Initialize NCC for all customers
+	for (int idx : unvisited) {
+		const auto& nearestNeighbors = templateData.GetNearestNeighborsCache(idx);
+		for (size_t i = 0; i < nearestNeighbors.size(); ++i) {
+			size_t neighborIdx = nearestNeighbors[i];
+			if (isUnvisited[neighborIdx]) {
+				nccCache[idx] = distMtx[idx][neighborIdx];
+				nccPointer[idx] = i;
+				break;
+			}
+		}
+	}
+
+	while (!unvisited.empty()) {
+
+
+		// Candidates are all unvisited cities
+		const std::vector<int>& candidates = unvisited;
+
+		int bestCandidate = candidates[0];
+		float bestScore = -std::numeric_limits<float>::max();
+
+		// Evaluate all candidates 
+		for (size_t i = 0; i < candidates.size(); ++i) {
+			int candidate = candidates[i];
+
+			SGPHHContext context;
+			context.distanceToCandidate = distMtx[currentLoc][candidate];
+			context.candidateDemand = cities[candidate].m_demand;
+			context.remainingCapacity = capacity - currentLoad;
+			context.distToNextClosest = nccCache[candidate]; // Use pre-cached NCC
+
+			// Use iterative evaluation instead of recursive (OPTIMIZATION)
+			float score = ind.EvaluateIterative(context);
+
+			if (score > bestScore) {
+				bestScore = score;
+				bestCandidate = candidate;
+			}
+		}
+
+		
+		// Move to best candidate
+		// Check capacity
+		if (currentLoad + cities[bestCandidate].m_demand > capacity) {
+			// Go to depot first 
+			size_t nearestDepot = templateData.GetCachedNearestDepotIdx(currentLoc);
+			float distToDepot = distMtx[currentLoc][nearestDepot];
+			float distFromDepot = distMtx[nearestDepot][bestCandidate];
+			
+			totalDistance += distToDepot;
+			currentLoad = 0;
+			currentLoc = nearestDepot;
+
+			// Now move from depot to candidate
+			totalDistance += distFromDepot;
+			currentLoad += cities[bestCandidate].m_demand;
+			currentLoc = bestCandidate;
+		}
+		else {
+			float dist = distMtx[currentLoc][bestCandidate];
+			totalDistance += dist;
+			currentLoad += cities[bestCandidate].m_demand;
+			currentLoc = bestCandidate;
+		}
+
+		// Remove bestCandidate from unvisited list and update lookup array
+		isUnvisited[bestCandidate] = false;
+		for (auto it = unvisited.begin(); it != unvisited.end(); ++it) {
+			if (*it == bestCandidate) {
+				unvisited.erase(it);
+				break;
+			}
+		}
+
+		// Update NCC cache for remaining unvisited customers - only advance pointers if needed
+		for (int idx : unvisited) {
+			const auto& nearestNeighbors = templateData.GetNearestNeighborsCache(idx);
+			size_t& ptr = nccPointer[idx];
+			
+			// If current nearest neighbor is still unvisited, no update needed
+			if (ptr < nearestNeighbors.size() && isUnvisited[nearestNeighbors[ptr]]) {
+				continue;
+			}
+			
+			// Find next unvisited neighbor
+			nccCache[idx] = 0.0f;
+			for (size_t i = ptr + 1; i < nearestNeighbors.size(); ++i) {
+				size_t neighborIdx = nearestNeighbors[i];
+				if (isUnvisited[neighborIdx]) {
+					nccCache[idx] = distMtx[idx][neighborIdx];
+					nccPointer[idx] = i;
+					break;
+				}
+			}
+		}
+
+		ind.m_Genotype.m_IntGenotype.push_back(bestCandidate);
+	}
+
+	// Return to depot 
+	size_t nearestDepot = templateData.GetCachedNearestDepotIdx(currentLoc);
+	totalDistance += distMtx[currentLoc][nearestDepot];
+
+	ind.m_Evaluation[0] = totalDistance;
+	ind.m_NormalizedEvaluation[0] = totalDistance;
 }
