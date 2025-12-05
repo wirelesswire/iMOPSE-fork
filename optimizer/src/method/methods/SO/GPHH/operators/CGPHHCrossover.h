@@ -6,7 +6,7 @@
 
 class CGPHHCrossover : public ACrossover {
 public:
-    CGPHHCrossover(int maxDepth);
+    CGPHHCrossover(int maxDepth, float crossoverRate);
     
     void Crossover(
             const SProblemEncoding& problemEncoding,
@@ -17,4 +17,5 @@ public:
 
 private:
     int m_MaxDepth;
+    float m_CrossoverRate;
 };

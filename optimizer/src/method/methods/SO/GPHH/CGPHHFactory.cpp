@@ -18,7 +18,6 @@ AMethod* CGPHHFactory::CreateGPHH(SConfigMap* configMap, AProblem& problem) {
 		terminals = Split(heuristicsStr, ',');
 	}
 	else {
-		// Default terminals
 		terminals = { "Dist", "Demand", "RC", "DRC", "NCC", "Const" };
 	}
 
@@ -28,18 +27,19 @@ AMethod* CGPHHFactory::CreateGPHH(SConfigMap* configMap, AProblem& problem) {
 		functions = Split(operatorsStr, ',');
 	}
 	else {
-		// Default functions
 		functions = { "+", "-", "*", "/", "min", "max" };
 	}
 
-	// Get mutation rates from config
 	float pointMutationRate = 0.3f;
 	float subtreeMutationRate = 0.3f;
 	configMap->TakeValue("PointMutationRate", pointMutationRate);
 	configMap->TakeValue("SubtreeMutationRate", subtreeMutationRate);
 
+	float crossoverRate = 0.9f;
+	configMap->TakeValue("CrossoverRate", crossoverRate);
+
 	initialization = new CGPHHInitialization(treeDepthLimit, terminals, functions);
-	crossover = new CGPHHCrossover(treeDepthLimit);
+	crossover = new CGPHHCrossover(treeDepthLimit, crossoverRate);
 	mutation = new CGPHHMutation(treeDepthLimit, terminals, functions, pointMutationRate, subtreeMutationRate);
 
 	// Create Fitness Tournament

@@ -1,6 +1,8 @@
 #include "CGPHHCrossover.h"
+#include "utils/random/CRandom.h"
 
-CGPHHCrossover::CGPHHCrossover(int maxDepth) : m_MaxDepth(maxDepth) {}
+CGPHHCrossover::CGPHHCrossover(int maxDepth, float crossoverRate) 
+    : m_MaxDepth(maxDepth), m_CrossoverRate(crossoverRate) {}
 
 void CGPHHCrossover::Crossover(
         const SProblemEncoding& problemEncoding,
@@ -9,18 +11,14 @@ void CGPHHCrossover::Crossover(
         AIndividual &firstChild,
         AIndividual &secondChild) {
     
+    if (CRandom::GetFloat(0, 1) > m_CrossoverRate) {
+        return;
+    }
+    
     CGPHHIndividual& p1 = static_cast<CGPHHIndividual&>(firstParent);
     CGPHHIndividual& p2 = static_cast<CGPHHIndividual&>(secondParent);
     CGPHHIndividual& c1 = static_cast<CGPHHIndividual&>(firstChild);
     CGPHHIndividual& c2 = static_cast<CGPHHIndividual&>(secondChild);
-    
-    // Copy parents to children (assuming children are already created/allocated but empty or need overwrite)
-    // Actually, CGA creates new individuals using copy constructor of parents, so c1 and c2 are already copies of p1 and p2.
-    // But wait, CGA.cpp lines 69-70:
-    // auto* firstChild = new SSOIndividual{*firstParent};
-    // So they are copies.
-    
-    // We need to perform crossover on c1 and c2.
     
     std::vector<GPHHUtils::NodeInfo> nodes1;
     std::vector<GPHHUtils::NodeInfo> nodes2;
@@ -30,35 +28,11 @@ void CGPHHCrossover::Crossover(
     
     if (nodes1.empty() || nodes2.empty()) return;
     
-    int idx1 = rand() % nodes1.size();
-    int idx2 = rand() % nodes2.size();
-    
-    // Swap subtrees
-    // We need to be careful. If we swap pointers, we need to make sure we don't leak or double delete if we mess up.
-    // But here we are swapping ownership.
+    int idx1 = CRandom::GetInt(0, nodes1.size());
+    int idx2 = CRandom::GetInt(0, nodes2.size());
     
     AGPHHNode* subtree1 = nodes1[idx1].node;
     AGPHHNode* subtree2 = nodes2[idx2].node;
-    
-    // Check depth constraint (optional but good)
-    // int depth1 = GPHHUtils::GetDepth(subtree1);
-    // int depth2 = GPHHUtils::GetDepth(subtree2);
-    // ... logic to check if swap exceeds max depth ...
-    
-    // Perform swap
-    //GPHHUtils::ReplaceNode(c1.m_Root, nodes1[idx1], subtree2);
-    //GPHHUtils::ReplaceNode(c2.m_Root, nodes2[idx2], subtree1);
-    
-    // Note: ReplaceNode deletes the old node. But here we want to SWAP.
-    // ReplaceNode implementation:
-    // if (target.parent == nullptr) { delete root; root = newNode; }
-    // else { ... delete child; set child = newNode; }
-    
-    // We don't want to delete the old node because it's being moved to the other tree!
-    // So we need a SwapNode helper or modify ReplaceNode logic.
-    
-    // Let's implement swap logic directly here or add SwapNode to Utils.
-    // Direct implementation:
     
     // Update parent 1 to point to subtree 2
     if (nodes1[idx1].parent == nullptr) {
