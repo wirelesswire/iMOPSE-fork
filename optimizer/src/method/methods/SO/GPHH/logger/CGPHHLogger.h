@@ -35,6 +35,7 @@ public:
     static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs);
     static void LogGeneration(int generation, const std::vector<SSOIndividual*>& population, const SGPHHLogConfig& config, long long durationMs, float optimalValue);
     static void LogFinalResult(const SSOIndividual* best, const SGPHHLogConfig& config);
+    static void ResetHeaderFlag();
     
 private:
     static std::string GetHeader(const SGPHHLogConfig& config);

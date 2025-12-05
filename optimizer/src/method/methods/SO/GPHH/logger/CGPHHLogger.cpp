@@ -162,3 +162,7 @@ void CGPHHLogger::LogFinalResult(const SSOIndividual* best, const SGPHHLogConfig
         std::cout << "\n";
     }
 }
+
+void CGPHHLogger::ResetHeaderFlag() {
+    m_HeaderLogged = false;
+}

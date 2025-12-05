@@ -45,6 +45,10 @@ m_FitnessTournament(fitnessTournament)
 void CGPHH::RunOptimization()
 {
 	cout << "Running GPHH" << endl;
+	
+	// Reset header flag for new run
+	CGPHHLogger::ResetHeaderFlag();
+	
 	int generation = 0;
 
 	for (size_t i = 0; i < m_PopulationSize; ++i)
